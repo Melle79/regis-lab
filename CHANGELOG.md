@@ -4,6 +4,16 @@ Alle wichtigen Änderungen an Regis-Lab werden hier dokumentiert.
 
 ---
 
+## [1.14.1] - 2026-12-26
+
+### Geändert
+- **Die automatische Analyse läuft jetzt stündlich statt alle 15 Minuten.** Sie
+  benutzt dasselbe Sprachmodell wie Jarvis am Echo Dot. Lief sie gerade, musste
+  Jarvis bis zu einer halben Minute auf seine Antwort warten. Der Verlauf deckt
+  weiterhin 24 Stunden ab, zeigt aber nur noch einen Bericht pro Stunde.
+
+---
+
 ## [1.14.0] - 2026-11-04
 
 ### Hinzugefügt

@@ -12,7 +12,10 @@ from flask import jsonify, request
 from modules.base import BaseModule
 
 REPORT_PATH   = "/data/analyse_reports.json"
-MAX_REPORTS   = 96   # 96 x 15 Min = 24 Stunden
+# Stündlich statt alle 15 Minuten: Jede Analyse belegt Ollama rund 20 Sekunden und
+# füllt dessen Zwischenspeicher. Jarvis am Echo Dot musste dadurch warten (26.12.2026).
+ANALYSE_ABSTAND_MIN = 60
+MAX_REPORTS   = 24 * 60 // ANALYSE_ABSTAND_MIN   # 24 Stunden
 
 
 class Module(BaseModule):
@@ -409,11 +412,11 @@ class Module(BaseModule):
             except Exception as e:
                 return jsonify({"error": str(e)}), 500
 
-        # Automatische Analyse alle 15 Minuten
+        # Automatische Analyse im festen Abstand
         def auto_analyse():
             import time
             while True:
-                time.sleep(15 * 60)
+                time.sleep(ANALYSE_ABSTAND_MIN * 60)
                 try:
                     with self.app.test_request_context():
                         run_analysis()
@@ -423,7 +426,7 @@ class Module(BaseModule):
         t = threading.Thread(target=auto_analyse, daemon=True)
         t.start()
 
-        self.log.info("Analyse-Modul registriert (Auto-Analyse alle 15 Min)")
+        self.log.info(f"Analyse-Modul registriert (Auto-Analyse alle {ANALYSE_ABSTAND_MIN} Min)")
 
     def _load_reports(self) -> list:
         try:
