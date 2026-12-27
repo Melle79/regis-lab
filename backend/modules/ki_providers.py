@@ -426,7 +426,7 @@ def generate_text(prompt: str, provider: str, model: str, api_key: str,
         elif provider in ("ollama", "ollama_with_fallback") and ollama_url:
             r = requests.post(
                 ollama_url + "/api/generate",
-                json={"model": model, "prompt": prompt if not system else f"{system}\n\n{prompt}", "stream": False},
+                json={"model": model, "prompt": prompt if not system else f"{system}\n\n{prompt}", "stream": False, "think": False},
                 timeout=60,
             )
             full_text = r.json().get("response", "").strip() if r.status_code == 200 else ""

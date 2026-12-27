@@ -4,6 +4,17 @@ Alle wichtigen Änderungen an Regis-Lab werden hier dokumentiert.
 
 ---
 
+## [1.14.2] - 2026-12-27
+
+### Behoben
+- **Das Morgen-Briefing kommt wieder als ausformulierter Text.** Das neue
+  Sprachmodell dachte vor jeder Antwort lange nach, dadurch lief das Briefing in
+  die Zeitgrenze und kam nur als Stichpunktliste an. Briefing, Analyse und
+  Vorschläge antworten jetzt ohne Nachdenken, und das Briefing darf bis zu
+  120 Sekunden dauern.
+
+---
+
 ## [1.14.1] - 2026-12-26
 
 ### Geändert

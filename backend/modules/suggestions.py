@@ -164,7 +164,7 @@ class Module(BaseModule):
             else:
                 r = requests.post(
                     ollama + "/api/generate",
-                    json={"model": model, "prompt": prompt, "stream": False},
+                    json={"model": model, "prompt": prompt, "stream": False, "think": False},
                     timeout=60,
                 )
                 response = r.json().get("response", "").strip() if r.status_code == 200 else ""
@@ -263,7 +263,7 @@ class Module(BaseModule):
         try:
             r = requests.post(
                 ollama + "/api/generate",
-                json={"model": model, "prompt": prompt, "stream": False},
+                json={"model": model, "prompt": prompt, "stream": False, "think": False},
                 timeout=60,
             )
             response = r.json().get("response", "").strip() if r.status_code == 200 else ""

@@ -35,7 +35,7 @@ class Module(BaseModule):
         try:
             r = requests.post(
                 ollama + "/api/generate",
-                json={"model": model, "prompt": prompt, "stream": False},
+                json={"model": model, "prompt": prompt, "stream": False, "think": False},
                 timeout=60,
             )
             return r.json().get("response", "").strip() if r.status_code == 200 else ""
@@ -93,7 +93,7 @@ class Module(BaseModule):
             )
             try:
                 r = requests.post(ollama + "/api/generate",
-                    json={"model": model, "prompt": prompt, "stream": False}, timeout=20)
+                    json={"model": model, "prompt": prompt, "stream": False, "think": False}, timeout=20)
                 text = r.json().get("response", "").strip() if r.status_code == 200 else ""
                 return jsonify({"suggestion": text})
             except Exception as e:
@@ -470,7 +470,7 @@ class Module(BaseModule):
         try:
             r = requests.post(
                 ollama_url + "/api/generate",
-                json={"model": model, "prompt": prompt, "stream": False},
+                json={"model": model, "prompt": prompt, "stream": False, "think": False},
                 timeout=30,
             )
             if r.status_code == 200:

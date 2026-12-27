@@ -92,7 +92,7 @@ class Module(BaseModule):
         try:
             r = requests.post(
                 ollama + "/api/generate",
-                json={"model": model, "prompt": prompt, "stream": False},
+                json={"model": model, "prompt": prompt, "stream": False, "think": False},
                 timeout=timeout,
             )
             return r.json().get("response", "").strip() if r.status_code == 200 else ""
@@ -430,7 +430,7 @@ class Module(BaseModule):
             "Schreibe 3–5 flüssige Sätze, freundlich, ohne Emojis und ohne Geräte-Aufzählungen.\n\n"
             + context
         )
-        summary = self._call_ki(prompt) or context
+        summary = self._call_ki(prompt, timeout=120) or context
 
         return {
             "date":          date_str,

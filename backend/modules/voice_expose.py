@@ -85,7 +85,7 @@ class Module(BaseModule):
             try:
                 r = requests.post(
                     ollama_url + "/api/generate",
-                    json={"model": model, "prompt": prompt, "stream": False},
+                    json={"model": model, "prompt": prompt, "stream": False, "think": False},
                     timeout=30,
                 )
                 if r.status_code != 200:
